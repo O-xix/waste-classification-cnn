@@ -1,0 +1,36 @@
+Saved artifact at '/tmp/tmp2j1qyyno'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 128, 128, 3), dtype=tf.float32, name='input_layer')
+Output Type:
+  TensorSpec(shape=(None, 1), dtype=tf.float32, name=None)
+Captures:
+  132250024507920: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132250024509072: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132250024508304: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132250024508496: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132250024508112: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132250024506384: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999344272: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999344656: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999345040: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999346000: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999345808: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999345232: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999346192: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999344464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999346768: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999347728: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999347536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999346960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999344080: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999348496: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999350800: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999350992: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999350224: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999348880: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999354064: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  132249999354640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+Keras model: 51.55 MB
+TFLite model: 4.30 MB  (12.0x smaller)
+Saved to: models/waste_classifier.tflite

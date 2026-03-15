@@ -1,0 +1,238 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{mdframed}
+\usepackage{enumitem}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{CSS 486 -- Final Project}
+\lhead{Waste Classification CNN}
+\cfoot{\thepage}
+
+% Title
+\title{
+    \Large \textbf{Waste Classification CNN} \\[0.5em]
+    \large Final Project Report \\[0.5em]
+    \normalsize CSS 486
+}
+\author{Teja Dasari}
+\date{March 14, 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+% ---------------------------------------------------------------
+\section*{Abstract}
+This project implements a lightweight custom Convolutional Neural Network (CNN) for binary waste classification, distinguishing between \textbf{Recyclable} (glass, paper, cardboard, plastic, metal) and \textbf{Landfill} (trash) items. The model was trained on the TrashNet dataset using Google Colab's T4 GPU, achieving \textbf{94.7\% validation accuracy}. The model was subsequently converted to TFLite format for potential mobile deployment, achieving a \textbf{12$\times$ compression} ratio.
+
+% ---------------------------------------------------------------
+\section{Introduction}
+Waste misclassification is a significant driver of contamination in recycling streams. An automated, real-time image classifier embedded in a mobile application could help non-expert users instantly determine whether an item is recyclable or not. This project explores whether a lightweight scratch-built CNN can achieve high accuracy for this binary task, without relying on Transfer Learning.
+
+% ---------------------------------------------------------------
+\section{Dataset \& Preprocessing}
+
+\textbf{Dataset:} \href{https://github.com/garythung/trashnet}{TrashNet} -- 2,527 images across 6 classes.
+
+\noindent\textbf{Consolidation:} Classes were mapped to binary labels:
+\begin{itemize}
+    \item \textbf{Recyclable:} Glass (501), Paper (594), Cardboard (403), Plastic (482), Metal (410) $\rightarrow$ \textbf{2,390 images}
+    \item \textbf{Landfill:} Trash (137) $\rightarrow$ \textbf{137 images}
+\end{itemize}
+
+\begin{mdframed}[backgroundcolor=yellow!15, linecolor=orange, linewidth=1.5pt]
+\textbf{Warning:} The dataset is \textbf{severely imbalanced} at a \textbf{17:1 ratio} (Recyclable:Landfill). This significantly impacts the model's ability to learn the minority class.
+\end{mdframed}
+
+\vspace{0.5em}
+\noindent\textbf{Augmentation:} Real-time augmentation was applied to expand the effective training set:
+\begin{itemize}
+    \item Horizontal flips
+    \item Rotation ($\pm 20^\circ$)
+    \item Zoom ($\pm 20\%$)
+    \item Pixel rescaling ($1/255$)
+\end{itemize}
+
+\textbf{Split:} 85\% training / 15\% validation (using \texttt{ImageDataGenerator}'s \texttt{validation\_split}).
+
+\begin{table}[H]
+\centering
+\caption{Train/Validation Split}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Split} & \textbf{Images} \\
+\midrule
+Training   & 2,149 \\
+Validation & 378   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------
+\section{Model Architecture}
+
+A custom Sequential CNN, trained from scratch, designed for binary classification.
+
+\begin{table}[H]
+\centering
+\caption{CNN Layer Structure}
+\begin{tabularx}{\textwidth}{@{}lXr@{}}
+\toprule
+\textbf{Layer} & \textbf{Output Shape} & \textbf{Parameters} \\
+\midrule
+Input & (128, 128, 3) & 0 \\
+Conv2D (32) + BN + ReLU + Pool & (64, 64, 32) & 1,024 (Dropout 0.2) \\
+Conv2D (64) + BN + ReLU + Pool & (32, 32, 64) & 18,752 (Dropout 0.3) \\
+Conv2D (128) + BN + ReLU + Pool & (16, 16, 128) & 74,368 (Dropout 0.4) \\
+Flatten & (32768,) & 0 \\
+Dense (128) + BN + ReLU & (128,) & 4,194,944 (Dropout 0.5) \\
+Dense (1) + Sigmoid & (1,) & 129 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Total Parameters:} 4,289,217 (16.36 MB)
+    \item \textbf{Optimizer:} Adam (LR = 0.001)
+    \item \textbf{Loss:} Binary Cross-Entropy
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Training}
+
+\begin{itemize}
+    \item \textbf{Platform:} Google Colab (T4 GPU via VS Code Extension)
+    \item \textbf{Max Epochs:} 20
+    \item \textbf{Callbacks:} \texttt{ModelCheckpoint} (save best), \texttt{EarlyStopping} (patience=5), \texttt{ReduceLROnPlateau} (patience=3)
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Training History (all 6 epochs)}
+\begin{tabular}{@{}crrrrl@{}}
+\toprule
+\textbf{Epoch} & \textbf{Train Acc} & \textbf{Val Acc} & \textbf{Val Loss} & \textbf{LR} & \textbf{Note} \\
+\midrule
+1 & 79.8\% & \textbf{94.7\%} & \textbf{0.2115} & 0.001 & Best saved \\
+2 & 94.3\% & 94.7\% & 0.2261 & 0.001 & \\
+3 & 95.1\% & 94.7\% & 0.2359 & 0.001 & \\
+4 & 95.1\% & 94.7\% & 0.2479 & 0.001 $\rightarrow$ 0.0002 & LR reduced \\
+5 & 95.2\% & 93.6\% & 0.2736 & 0.0002 & \\
+6 & 95.2\% & 92.3\% & 0.3024 & 0.0002 & Early stop \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Early stopping triggered at Epoch 6. Best model restored from Epoch 1.}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{training_history.png}
+    \caption{Training and Validation Accuracy/Loss Curves}
+\end{figure}
+
+% ---------------------------------------------------------------
+\section{Evaluation Results}
+
+\subsection*{Classification Report}
+
+\begin{table}[H]
+\centering
+\caption{Per-Class Classification Metrics (Validation Set)}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\midrule
+Landfill   & 0.00 & 0.00 & 0.00 & 20  \\
+Recyclable & 0.95 & 1.00 & 0.97 & 358 \\
+\midrule
+Accuracy   & & & 0.95 & 378 \\
+Macro Avg  & 0.47 & 0.50 & 0.49 & 378 \\
+Weighted Avg & 0.90 & 0.95 & 0.92 & 378 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Confusion Matrix}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{confusion_matrix.png}
+    \caption{Confusion Matrix on Validation Set}
+\end{figure}
+
+\begin{mdframed}[backgroundcolor=red!10, linecolor=red, linewidth=1.5pt]
+\textbf{Important:} The model achieved \textbf{95\% overall accuracy}, but this is misleading due to class imbalance. The model learned to predict \textbf{everything as Recyclable}, completely failing to identify Landfill items (F1 = 0.00). This is a critical finding.
+\end{mdframed}
+
+% ---------------------------------------------------------------
+\section{TFLite Conversion}
+
+The trained Keras model was quantized and converted to TFLite format for mobile deployment readiness.
+
+\begin{table}[H]
+\centering
+\caption{Model Compression via TFLite Quantization}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Format} & \textbf{Size} & \textbf{Compression} \\
+\midrule
+Keras (.keras)  & 51.55 MB & --- \\
+TFLite (.tflite) & 4.30 MB & \textbf{12.0$\times$ smaller} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------
+\section{Discussion \& Future Work}
+
+\subsection{Key Finding: Class Imbalance}
+The most critical takeaway is that with a 17:1 imbalance ratio, the model collapsed to always predicting ``Recyclable.'' A \textbf{95\% accuracy score is identical to the accuracy you would achieve by classifying everything as Recyclable} (since 358 of 378 validation images are Recyclable). The F1-score on the Landfill class of 0.00 confirms this.
+
+\subsection{Proposed Fixes}
+\begin{enumerate}
+    \item \textbf{Class Weighting:} Apply \texttt{class\_weight=\{'Landfill': 17, 'Recyclable': 1\}} in the Keras \texttt{fit()} call.
+    \item \textbf{Oversampling:} Use SMOTE or image duplication to increase Landfill samples to 500+.
+    \item \textbf{Threshold Tuning:} Lower the sigmoid decision threshold from 0.5 to $\approx$0.1.
+    \item \textbf{Alternative Metrics:} Retrain optimizing F1-score or AUC instead of binary cross-entropy.
+    \item \textbf{Dataset Expansion:} Collect additional real-world Landfill images.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\section{Conclusion}
+
+This project completed a full CNN training pipeline from data engineering to mobile export. The model was successfully trained (94.7\% val accuracy) and converted to TFLite at a 12$\times$ compression factor. However, evaluation revealed a critical class imbalance flaw: the model achieves high overall accuracy by always predicting ``Recyclable,'' with an F1-score of 0.00 for the Landfill class.
+
+Addressing this imbalance via class weighting or oversampling is the most important next step before this classifier would be production-ready.
+
+% ---------------------------------------------------------------
+\section*{References}
+\begin{itemize}
+    \item Thung, G. \& Yang, M. (2016). \textit{Classification of Trash for Recyclability Status}. Stanford CS229.
+    \item TrashNet Dataset: \url{https://github.com/garythung/trashnet}
+    \item TensorFlow TFLite Converter: \url{https://www.tensorflow.org/lite/convert}
+\end{itemize}
+
+\end{document}

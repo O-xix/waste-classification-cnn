@@ -231,7 +231,7 @@ improve beyond its Epoch 3 minimum of 0.499.
 
 \begin{figure}[h!]
 \centering
-\includegraphics[width=0.9\textwidth]{training_history.png}
+\includegraphics[width=0.9\textwidth]{images/training_history.png}
 \caption{Training and validation accuracy/loss over 18 epochs. The sharp divergence
 between training loss (decreasing) and validation loss (increasing after Epoch 3)
 indicates the model converged to a majority-class bias rather than a generalizable
@@ -282,7 +282,7 @@ The 95\% overall accuracy is entirely attributable to correct prediction of the
 
 \begin{figure}[h!]
 \centering
-\includegraphics[width=0.6\textwidth]{confusion_matrix.png}
+\includegraphics[width=0.6\textwidth]{images/confusion_matrix.png}
 \caption{Confusion matrix on the validation set (threshold = 0.1). All 20 true
 Landfill items were predicted as Recyclable (top row, right cell), demonstrating
 complete majority-class collapse. The model correctly identified all 358 Recyclable
@@ -402,17 +402,7 @@ recall in this setting.
           images from other open datasets (e.g., TACO, Open Images ``waste'' subset).
 \end{enumerate}
 
-%-----------------------------------------------------------------------
-\begin{thebibliography}{9}
-\bibitem{trashnet}
-  G. Thung and M. Yang,
-  ``Classification of Trash for Recyclability Status,''
-  \textit{CS229 Project Report}, Stanford University, 2016.
-
-\bibitem{focalloss}
-  T. Lin, P. Goyal, R. Girshick, K. He, and P. Dollar,
-  ``Focal Loss for Dense Object Detection,''
-  \textit{Proceedings of the IEEE ICCV}, pp. 2980--2988, 2017.
-\end{thebibliography}
+\bibliographystyle{plain}
+\bibliography{references}
 
 \end{document}

@@ -11,9 +11,9 @@ TFLITE_MODEL_PATH = os.path.join(ROOT_DIR, "models", "waste_classifier.tflite")
 def convert_to_tflite(keras_path=KERAS_MODEL_PATH, tflite_path=TFLITE_MODEL_PATH):
     """
     Converts a Keras model to TFLite format.
-    This is Phase 5 of the project roadmap, enabling mobile deployment.
+    Converts a trained Keras model to TFLite format for mobile deployment.
     """
-    print("--- Phase 5: TFLite Conversion ---")
+    print("--- TFLite Conversion ---")
 
     if not os.path.exists(keras_path):
         print(f"Error: Keras model not found at {keras_path}. Train the model first.")

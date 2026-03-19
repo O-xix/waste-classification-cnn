@@ -18,9 +18,9 @@ LEARNING_RATE = 0.001
 
 def train():
     """
-    Executes Phase 3: Model Training.
+    Trains the CNN model.
     """
-    print(f"--- Starting Phase 3: Model Training ---")
+    print(f"--- Starting Model Training ---")
     print(f"Project Root: {ROOT_DIR}")
     
     # 1. Prepare Data

@@ -15,11 +15,11 @@ MODEL_PATH = os.path.join(ROOT_DIR, "models", "waste_classifier.keras")
 
 def evaluate(threshold=0.1):
     """
-    Executes Phase 4: Model Evaluation.
+    Evaluates the trained model on the validation set.
     threshold: probability threshold for Recyclable (class 1).
                Lowering this makes model more sensitive to Landfill.
     """
-    print("--- Starting Phase 4: Model Evaluation ---")
+    print("--- Starting Model Evaluation ---")
     print(f"Model Path: {MODEL_PATH}")
     
     if not os.path.exists(MODEL_PATH):

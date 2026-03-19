@@ -28,8 +28,8 @@ Final Project/
 │   ├── evaluate.py       # Evaluation, classification report, confusion matrix
 │   └── convert_tflite.py # TFLite conversion for mobile deployment
 ├── notebooks/
-│   ├── final_colab_run.ipynb  # Main Colab training notebook (used for report)
-│   └── final_1..5.txt         # Raw output logs from each Colab training phase
+│   ├── colab_run.ipynb  # Main Colab training notebook (used for report)
+│   └── final_1..5.txt         # Generated output logs — created automatically when running colab_run.ipynb
 ├── data/
 │   └── consolidated/
 │       ├── Recyclable/   # 2,390 images (glass, paper, cardboard, plastic, metal)
@@ -37,8 +37,9 @@ Final Project/
 ├── models/               # Saved model outputs (generated after training)
 │   ├── waste_classifier.keras
 │   └── waste_classifier.tflite
-├── training_history.png  # Training/validation accuracy & loss curves (from report)
-├── confusion_matrix.png  # Confusion matrix (from report)
+├── images/
+│   ├── training_history.png  # Training/validation accuracy & loss curves (from report)
+│   └── confusion_matrix.png  # Confusion matrix (from report)
 ├── run_consolidation.py  # One-time script to consolidate TrashNet classes
 ├── verify_setup.py       # Quick sanity check for architecture & data pipeline
 ├── requirements.txt      # Python dependencies
@@ -52,7 +53,7 @@ Final Project/
 This is the exact environment used to produce all results in the report (T4 GPU,
 ~155 s/epoch, 18 epochs total).
 
-1. Upload `notebooks/final_colab_run.ipynb` to [Google Colab](https://colab.research.google.com).
+1. Upload `notebooks/colab_run.ipynb` to [Google Colab](https://colab.research.google.com).
 2. Set the runtime to **GPU** (Runtime → Change runtime type → T4 GPU).
 3. Run all cells in order. The notebook will:
    - Clone the TrashNet dataset from GitHub
@@ -208,7 +209,7 @@ Compression ratio: 12.0x
 | Table II — Classification report | Run Step 6; printed to stdout |
 | Table III — TFLite compression | Run Step 7; printed to stdout |
 
-The `training_history.png` and `confusion_matrix.png` in the project root are the
+The `images/training_history.png` and `images/confusion_matrix.png` are the
 exact files used in the submitted report, copied from the Colab outputs.
 
 ---

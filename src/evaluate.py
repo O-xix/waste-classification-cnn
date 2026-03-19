@@ -13,9 +13,11 @@ ROOT_DIR = CWD if os.path.exists(os.path.join(CWD, "src")) else os.path.abspath(
 DATA_DIR = os.path.join(ROOT_DIR, "data", "consolidated")
 MODEL_PATH = os.path.join(ROOT_DIR, "models", "waste_classifier.keras")
 
-def evaluate():
+def evaluate(threshold=0.1):
     """
     Executes Phase 4: Model Evaluation.
+    threshold: probability threshold for Recyclable (class 1).
+               Lowering this makes model more sensitive to Landfill.
     """
     print("--- Starting Phase 4: Model Evaluation ---")
     print(f"Model Path: {MODEL_PATH}")
@@ -36,7 +38,9 @@ def evaluate():
     print("Generating predictions...")
     y_true = val_gen.classes
     y_pred_probs = model.predict(val_gen)
-    y_pred = (y_pred_probs > 0.5).astype(int).flatten()
+    
+    # Apply threshold (probability of class 1 / Recyclable)
+    y_pred = (y_pred_probs > threshold).astype(int).flatten()
     
     # 4. Metrics
     print("\n--- Classification Report ---")

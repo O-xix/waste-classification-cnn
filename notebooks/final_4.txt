@@ -1,7 +1,7 @@
 Found 2149 images belonging to 2 classes.
 Found 378 images belonging to 2 classes.
-[1m12/12[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m7s[0m 544ms/step
---- Classification Report ---
+[1m12/12[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m5s[0m 438ms/step
+--- Classification Report (High Sensitivity) ---
               precision    recall  f1-score   support
 
     Landfill       0.00      0.00      0.00        20

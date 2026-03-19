@@ -1,8 +1,8 @@
 Cloning into 'trashnet_repo'...
-remote: Enumerating objects: 45, done.[K
-remote: Counting objects: 100% (12/12), done.[K
-remote: Compressing objects: 100% (12/12), done.[K
-remote: Total 45 (delta 6), reused 0 (delta 0), pack-reused 33 (from 1)[K
-Receiving objects: 100% (45/45), 40.64 MiB | 22.92 MiB/s, done.
+remote: Enumerating objects: 45, done.
+remote: Counting objects: 100% (12/12), done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 45 (delta 6), reused 0 (delta 0), pack-reused 33 (from 1)
+Receiving objects: 100% (45/45), 40.64 MiB | 14.83 MiB/s, done.
 Resolving deltas: 100% (12/12), done.
 Dataset ready.

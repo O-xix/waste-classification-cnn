@@ -1,0 +1,37 @@
+Deliverables
+1. Project report pdf in the style of a conference paper.
+
+2. All code and data artifacts and a readme with instructions to reproduce your experiments.
+
+3. Slide deck
+
+Grading
+Grading is based primarily on your report, worth 100 points as usual. 
+
+Note that the report will still be graded using the Homework Report Rubric. I am assuming that you won't be simply changing the input to your best ANN from your previous work and then saying, "I'm done". That would not produce a satisfactory report, as there would be little content in it. So, you will have tried various things, maybe implementing some additional features, maybe implementing convolutional layers. Write your report describing what you did — your methods, your results, etc. Write the report so that it conveys to the reader the story you want to tell, presumably about what you tried in your quest to improve performance and what you learned (what worked, what didn't work, comparisons of what worked better or worse, interesting things you observed along the way, and the like). Use graphs, tables, whatever will most clearly convey your message.
+
+Keep in Mind
+You must implement all of your own code, in python, using only the base language features (i.e., no toolkits).
+I expect the report to be a conference style paper written using a tool such as latex, but I don't expect you to submit this paper to an actual conference. If you have good results we can work after the semester and polish it into a paper submission. That would boost your chances in the tough ML job market.
+The submission should be a zip including your project report pdf, project slide deck used for presentation and all code artifacts associated with your implementation. You should also include a readme file that gives detailed instructions for me to run your models and reproduce any experimental results from your report.
+
+
+CSS485 Winter 2021 Homework Report Rubric:
+
+o Title and authors (Describes homework content and who did it.)
+Describes homework content concisely, adequately, appropriately
+
+o Introduction (Complete description of what you are investigating and how that relates to the course/textbook content or ANN literature.):
+Conveys a sense of the full report concisely and effectively; clearly and concisely presents the objectives of the work. Establishes context (concept/procedure), purpose, and interesting questions or issues related to the homework
+
+o Methods (Describe exactly what you did, in enough detail and with enough clarity that someone else could duplicate it. Short code listings (less than a page) should be put in-line, using formatted text (i.e., formatted like a decent IDE would). Ideally, the code should be indented/boxed/on a light grey background/whatever so that it stands out a a display element rather than body text. (Put lengthy code listings in appendices.) Make sure this includes descriptions of any data analysis you did.):
+Complete and clearly describes what was done, and how, in enough detail that someone else could repeat this work.
+
+o Results (Describe what you saw. This should include appropriate and clear graphs; see the ANN literature and what you've seen in this class for guidance regarding the kinds of graphs that are generally found to be useful. Graphs should be easy to read, with labelled axes, appropriate and useful tick marks and tick labels, etc. Matlab makes it easy to produce high-quality graphs that you can save out as PDFs for incorporation into documents, so there is no excuse for poor quality graphs. Make sure that graphs are inserted into your document as numbered figures with useful captions; tabular data should be presented as tables, which are separately numbered (and of course also captioned). Your body text should use your figures to explain what you did and saw; neither figures nor body text is sufficient in itself. Review your CSS 301 materials and consult with the Writing Center if you need to.):
+Opens with 1 or 2 sentence(s) describing main finding of homework. Presents visuals clearly and accurately. Presents verbal findings clearly and with sufficient support. Successfully integrates verbal and visual representations.
+
+o Conclusion (states what you learned. This is different than "results" — "results" just presents data. Here you interpret it, indicate what it means, connect it to other concepts or others' results, etc.):
+Convincingly describes what has been learned by doing the homework and xplains deviations from expected results.
+
+o Overall presentation:
+Overall, report is neatly formatted and makes a professional impression. The report is self-contained. Figures are legible with appropriate style for data presented. All axes are clearly labeled, with units. All figures and tables are captioned and numbered correctly, with complete and descriptive captions. Captions for tables go above the table; captions for figures go below the figure. Figures are numbered using Arabic numerals; tables, Roman numerals. Report is written in scientific style: clear and to the point. Grammar and spelling are correct.

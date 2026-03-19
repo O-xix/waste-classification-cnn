@@ -45,8 +45,8 @@ def train():
         ),
         tf.keras.callbacks.EarlyStopping(
             monitor='val_loss',
-            patience=5,
-            restore_best_weights=True,
+            patience=15,
+            restore_best_weights=False,
             verbose=1
         ),
         tf.keras.callbacks.ReduceLROnPlateau(
@@ -60,11 +60,19 @@ def train():
     
     # 4. Train Model
     print(f"Beginning training for {EPOCHS} epochs...")
+    
+    # Calculate class weights for imbalance
+    # Landfill is minority (~137), Recyclable is majority (~2390)
+    # Approx ratio 1:17.5
+    class_weight = {0: 17.5, 1: 1.0} # 0=Landfill, 1=Recyclable
+    print(f"Applying class weights: {class_weight}")
+
     history = model.fit(
         train_gen,
         epochs=EPOCHS,
         validation_data=val_gen,
-        callbacks=callbacks
+        callbacks=callbacks,
+        class_weight=class_weight
     )
     
     # 5. Save and Plot History

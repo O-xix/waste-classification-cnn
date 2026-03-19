@@ -6,8 +6,19 @@
 *.fls
 *.synctex.gz
 
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated notebook output logs (recreated by running final_colab_run.ipynb)
+notebooks/final_*.txt
+
 # TrashNet dataset (has its own nested git repo)
 TrashNet/
 
 # Data directory (large datasets)
 data/
+
+# Model files (large binaries)
+models/
